@@ -14,7 +14,7 @@ NVIM_DIR="$HOME/.config/nvim"
 STARTER_URL="https://github.com/LazyVim/starter"
 MIN_NVIM="0.11.2" # required by LazyVim
 ORIGINAL_PATH="$PATH"
-PACKAGES=(neovim git lazygit fzf ripgrep fd tree-sitter-cli)
+PACKAGES=(neovim git lazygit fzf ripgrep fd tree-sitter-cli node imagemagick)
 
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nError: %s\n' "$*" >&2; exit 1; }
