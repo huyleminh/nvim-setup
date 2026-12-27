@@ -1,0 +1,52 @@
+---
+diagram_type: arch
+---
+
+User You as you [Note: 'You type keys and read the screen']
+CLI Ghostty as ghostty [Note: 'The terminal window. Draws text and passes on your keys.']
+CLI "Shell (zsh)" as shell [Note: 'Your prompt. Starts Neovim.']
+
+Service "Neovim core" as core [color: #98971a, Note: 'Modes, motions, files and windows']
+Registry "lazy.nvim" as lazy [color: #d65d0e, Note: 'Plugin manager. Downloads plugins and loads them when needed.']
+Service LazyVim as lazyvim [color: #d65d0e, Note: 'Default settings, shortcuts and a list of plugins']
+Storage "Your config" as config [color: #b16286, Note: 'The nvim-setup repo, linked to ~/.config/nvim']
+Container "38 plugins" as plugins [color: #b16286]
+
+Server "Language servers" as lsp [Note: 'Errors and completion']
+CLI "git, lazygit" as git
+Search "ripgrep, fd" as search
+Storage "Your files" as files
+
+Group "Your Mac" as mac {
+  ghostty
+  shell
+  nvim
+  tools
+}
+
+Group "Neovim process" as nvim [color: #98971a] {
+  core
+  lazy
+  lazyvim
+  config
+  plugins
+}
+
+Group "Outside Neovim" as tools [style: dashed] {
+  lsp
+  git
+  search
+  files
+}
+
+Link: you <> ghostty [label: 'keys, screen']
+Link: ghostty > shell [label: 'starts']
+Link: shell > core [label: 'runs nvim']
+Link: core > config [label: 'reads init.lua']
+Link: lazy > lazyvim [label: 'loads first']
+Link: config > lazy [label: 'starts']
+Link: lazy > plugins [label: 'loads when needed']
+Link: plugins > lsp [label: 'start']
+Link: plugins > git [label: 'run']
+Link: plugins > search [label: 'run']
+Link: core <> files [label: 'read, save']
