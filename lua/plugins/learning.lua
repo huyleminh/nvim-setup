@@ -1,10 +1,12 @@
 return {
-  -- Show which motion keys lead where
+  -- Show which motion keys lead where (off by default)
   {
     "tris203/precognition.nvim",
     event = "VeryLazy",
-    -- The f/t hints are off because they add a lot of clutter
-    opts = { targetedMotionHints = { enabled = false } },
+    opts = {
+      startVisible = false, -- hidden until you press Space u v
+      targetedMotionHints = { enabled = false }, -- the f/t hints add a lot of clutter
+    },
     keys = {
       { "<leader>uv", function() require("precognition").toggle() end, desc = "Toggle Vim Motion Hints" },
     },
