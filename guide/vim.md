@@ -45,6 +45,9 @@ Edit this file freely. `:w` saves it.
 | `Space /` | search text in the project |
 | `Space e` | file explorer |
 | `Space g g` | Git screen |
+| `Space u B` | Git info on the current line on / off |
+| `Space g h b` | full Git details for the line |
+| `Space g h B` | Git info for every line |
 | `Space s k` | search shortcuts |
 | `Space v` | this guide |
 | `Space u v` | motion hints on / off |

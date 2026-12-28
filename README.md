@@ -44,6 +44,8 @@ Over SSH, Ghostty stays on the Mac and the rest runs on the server, using whatev
 | `Space` then wait | Show all shortcuts |
 | `Space v` | Open the Vim guide |
 | `Space u v` | Vim motion hints on or off |
+| `Space u B` | Git info on the current line on or off |
+| `Space g h B` | Git info for every line |
 | `Space Space` | Find a file |
 | `Space e` | File explorer |
 
